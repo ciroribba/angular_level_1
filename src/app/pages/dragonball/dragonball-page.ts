@@ -1,45 +1,38 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from "@angular/core";
-import { NgClass } from "@angular/common";
-
-interface Character {
-    id: number;
-    name: string;
-    power: number;
-}
+//import { NgClass } from "@angular/common";
+import { Character } from "../../interfaces/character.interface";
 
 @Component({
     templateUrl: './dragonball-page.html',
     changeDetection: ChangeDetectionStrategy.OnPush, 
-    imports: [NgClass]
+    //imports: [NgClass]
 })
 export class DragonballPage {
-    name = signal('Goku');
+    name = signal('');
+    power = signal(0);
+    id = 25;
+    addCharacter = () => {
+        if(!this.name() || !this.power() || this.power() < 0) return;
+        const newCharacter: Character = {
+            id: this.characters().length + 1,
+            name: this.name(),
+            power: this.power()
+        }
+        this.characters.update(current => [...current, newCharacter]);
+        this.resetFields();
+        
+    }
+
+    resetFields() {
+        this.name.set('');
+        this.power.set(0);
+    }
+
     characters = signal<Character[]>([
         {
             id: 1,
             name: 'Goku',
             power: 9001
-        },
-        {
-            id: 2,
-            name: 'Vegeta',
-            power: 8000
-        },        
-        {
-            id: 3,
-            name: 'Piccolo',
-            power: 7800
-        },
-        
-        {
-            id: 4,
-            name: 'Bulma',
-            power: 9005
-        },
-        {
-            id: 5,
-            name: 'Krilin',
-            power: 500
         },
     ]);
 
